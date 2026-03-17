@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Veterinaria Amigos — Dashboard</title>
+    <meta name="description" content="Sistema de gestión para Veterinaria Amigos: citas, servicios y productos.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════ RESET & TOKENS ═══════════ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --primary: #2B7A78;
+            --primary-light: #3aafa9;
+            --primary-dark: #1f5f5d;
+            --primary-glow: rgba(43, 122, 120, .18);
+            --accent: #F2C57C;
+            --accent-dark: #d4a44e;
+            --accent-light: #fdf3e0;
+            --danger: #E94B3C;
+            --danger-light: #fce4e2;
+            --success: #2B7A78;
+            --success-light: #e0f5f4;
+            --bg: #f0f4f3;
+            --surface: #ffffff;
+            --surface-alt: #f8fafa;
+            --text: #1e2d2b;
+            --text-light: #5a6b69;
+            --text-muted: #8a9c9a;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-pill: 50px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, .06);
+            --shadow: 0 4px 16px rgba(0, 0, 0, .07);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, .1);
+            --shadow-primary: 0 4px 14px rgba(43, 122, 120, .25);
+            --transition: .2s cubic-bezier(.4, 0, .2, 1);
+            --space-xs: .25rem;
+            --space-sm: .5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 2.5rem;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            background: none
+        }
+
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            font-size: .95rem
+        }
+
+        /* ═══════════ HEADER (mejorado) ═══════════ */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            color: #fff;
+            padding: var(--space-lg) var(--space-2xl);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(31, 95, 93, .3);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md)
+        }
+
+        .header-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            border: 2px solid rgba(255, 255, 255, .2);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -.02em
+        }
+
+        .header-sub {
+            font-size: .8rem;
+            opacity: .75;
+            font-weight: 500;
+            margin-top: 2px
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md)
+        }
+
+        .header-badge {
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(8px);
+            padding: .4rem .9rem;
+            border-radius: var(--radius-pill);
+            font-size: .78rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, .2)
+        }
+
+        /* ═══════════ NAV TABS (mejorado) ═══════════ */
+        .nav {
+            display: flex;
+            gap: var(--space-xs);
+            background: var(--surface);
+            padding: var(--space-sm) var(--space-xl);
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            border-bottom: 1px solid rgba(0, 0, 0, .05);
+        }
+
+        .nav button {
+            padding: .75rem 1.5rem;
+            border-radius: var(--radius) var(--radius) 4px 4px;
+            font-weight: 600;
+            font-size: .95rem;
+            color: var(--text-light);
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            position: relative;
+        }
+
+        .nav button:hover {
+            color: var(--primary);
+            background: var(--primary-glow)
+        }
+
+        .nav button:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px
+        }
+
+        .nav button.active {
+            color: #fff;
+            background: var(--primary);
+            box-shadow: var(--shadow-primary);
+        }
+
+        .nav button.active:hover {
+            background: var(--primary-dark)
+        }
+
+        /* Counter badges en tabs */
+        .tab-count {
+            background: rgba(0, 0, 0, .12);
+            color: currentColor;
+            font-size: .7rem;
+            font-weight: 700;
+            padding: .15rem .5rem;
+            border-radius: var(--radius-pill);
+            min-width: 22px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .nav button.active .tab-count {
+            background: rgba(255, 255, 255, .25);
+            color: #fff
+        }
+
+        /* ═══════════ MAIN ═══════════ */
+        main {
+            max-width: 1140px;
+            margin: var(--space-xl) auto;
+            padding: 0 var(--space-lg)
+        }
+
+        .module {
+            display: none;
+            animation: fadeIn .35s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .module.active {
+            display: block
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ═══════════ TOOLBAR (mejorado) ═══════════ */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg)
+        }
+
+        .toolbar h2 {
+            font-size: 1.35rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: .5rem
+        }
+
+        .toolbar h2 .section-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            background: var(--primary-glow);
+        }
+
+        /* ═══════════ BOTONES (mejorado con focus + hover) ═══════════ */
+        .btn {
+            padding: .6rem 1.2rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: .9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0);
+            transition: var(--transition)
+        }
+
+        .btn:active::after {
+            background: rgba(0, 0, 0, .08)
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: var(--shadow-sm)
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: var(--shadow-primary);
+            transform: translateY(-1px)
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--text);
+            box-shadow: var(--shadow-sm)
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px)
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            box-shadow: var(--shadow-sm)
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            box-shadow: 0 4px 14px rgba(233, 75, 60, .3);
+            transform: translateY(-1px)
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary)
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: var(--shadow-primary);
+            transform: translateY(-1px)
+        }
+
+        .btn-sm {
+            padding: .4rem .8rem;
+            font-size: .82rem;
+            border-radius: 8px
+        }
+
+        /* ═══════════ CARDS GRID (mejorado) ═══════════ */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: var(--space-lg)
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            padding: var(--space-lg);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg)
+        }
+
+        .card.urgent {
+            border-left-color: var(--danger);
+            background: linear-gradient(135deg, var(--surface) 92%, var(--danger-light))
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.08rem;
+            margin-bottom: var(--space-sm);
+            display: flex;
+            align-items: center;
+            gap: .5rem
+        }
+
+        .card-info {
+            font-size: .88rem;
+            color: var(--text-light);
+            margin-bottom: .2rem;
+            display: flex;
+            align-items: center;
+            gap: .3rem
+        }
+
+        .card-actions {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+            justify-content: flex-end;
+            padding-top: var(--space-sm);
+            border-top: 1px solid rgba(0, 0, 0, .05)
+        }
+
+        .badge-urgent {
+            background: var(--danger);
+            color: #fff;
+            font-size: .7rem;
+            padding: .2rem .55rem;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: .2rem;
+            box-shadow: 0 2px 8px rgba(233, 75, 60, .3)
+        }
+
+        /* ═══════════ FORMS (mejorado) ═══════════ */
+        .form-panel {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+            display: none;
+            animation: fadeIn .3s ease;
+            border-top: 3px solid var(--accent);
+        }
+
+        .form-panel.open {
+            display: block
+        }
+
+        .form-panel h3 {
+            margin-bottom: var(--space-md);
+            color: var(--primary-dark);
+            font-size: 1.15rem;
+            font-weight: 700
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md)
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs)
+        }
+
+        .form-group.full {
+            grid-column: 1/-1
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: .85rem;
+            color: var(--text-light)
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: .6rem .85rem;
+            border: 2px solid #dfe6e9;
+            border-radius: 10px;
+            transition: var(--transition);
+            outline: none;
+            background: var(--surface-alt);
+        }
+
+        .form-group input:hover,
+        .form-group select:hover,
+        .form-group textarea:hover {
+            border-color: #b2bec3
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+            background: #fff
+        }
+
+        .form-group .error-msg {
+            color: var(--danger);
+            font-size: .78rem;
+            min-height: 1rem;
+            font-weight: 500
+        }
+
+        .form-group input.invalid,
+        .form-group select.invalid {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(233, 75, 60, .12)
+        }
+
+        .form-actions {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+            justify-content: flex-end
+        }
+
+        /* ═══════════ MODAL (mejorado) ═══════════ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            animation: fadeIn .2s ease
+        }
+
+        .modal-overlay.open {
+            display: flex
+        }
+
+        .modal {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--shadow-lg)
+        }
+
+        .modal h3 {
+            margin-bottom: var(--space-sm);
+            font-size: 1.2rem;
+            font-weight: 700
+        }
+
+        .modal p {
+            color: var(--text-light);
+            margin-bottom: var(--space-lg);
+            font-size: .95rem;
+            line-height: 1.5
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center
+        }
+
+        /* ═══════════ TOAST (mejorado con colores) ═══════════ */
+        .toast-container {
+            position: fixed;
+            bottom: var(--space-xl);
+            right: var(--space-xl);
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm)
+        }
+
+        .toast {
+            padding: .85rem 1.3rem;
+            border-radius: var(--radius);
+            font-size: .9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn .4s cubic-bezier(.4, 0, .2, 1);
+            min-width: 280px;
+            max-width: 400px;
+        }
+
+        /* Colores de toast */
+        .toast.toast-success {
+            background: var(--primary-dark);
+            color: #fff;
+            border-left: 4px solid var(--accent)
+        }
+
+        .toast.toast-danger {
+            background: var(--danger);
+            color: #fff;
+            border-left: 4px solid #ff7675
+        }
+
+        .toast.toast-info {
+            background: #2d3436;
+            color: #fff;
+            border-left: 4px solid var(--primary-light)
+        }
+
+        .toast .undo-btn {
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            padding: .35rem .8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: .8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .toast .undo-btn:hover {
+            background: var(--accent-dark);
+            transform: scale(1.05)
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px) scale(.95)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1)
+            }
+        }
+
+        /* Toast disappear animation */
+        .toast.removing {
+            animation: slideOut .3s ease forwards
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0)
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(50px)
+            }
+        }
+
+        /* ═══════════ EMPTY STATE (mejorado) ═══════════ */
+        .empty-state {
+            text-align: center;
+            padding: 4rem var(--space-lg);
+            color: var(--text-muted)
+        }
+
+        .empty-state span {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: var(--space-md);
+            filter: grayscale(.3)
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+            font-weight: 500
+        }
+
+        /* ═══════════ SECCIÓN ARCHIVADOS ═══════════ */
+        .archive-section {
+            margin-top: var(--space-2xl);
+            border-top: 2px dashed #b2bec3;
+            padding-top: var(--space-xl);
+        }
+
+        .archive-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-md);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .archive-header h3 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .archive-header .archive-count {
+            background: var(--text-muted);
+            color: #fff;
+            font-size: .7rem;
+            font-weight: 700;
+            padding: .15rem .5rem;
+            border-radius: var(--radius-pill);
+            min-width: 22px;
+            text-align: center;
+        }
+
+        .archive-header .toggle-icon {
+            font-size: 1.2rem;
+            transition: var(--transition);
+            color: var(--text-muted);
+        }
+
+        .archive-body {
+            overflow: hidden;
+            transition: max-height .35s ease, opacity .3s ease;
+            max-height: 2000px;
+            opacity: 1;
+        }
+
+        .archive-body.collapsed {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .card.archived {
+            border-left-color: var(--text-muted);
+            background: var(--surface-alt);
+            opacity: .85;
+        }
+
+        .card.archived:hover {
+            opacity: 1;
+        }
+
+        .card.archived .card-title {
+            color: var(--text-light);
+        }
+
+        .badge-archived {
+            background: var(--text-muted);
+            color: #fff;
+            font-size: .7rem;
+            padding: .15rem .5rem;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+        }
+
+        .btn-restore {
+            background: var(--primary-light);
+            color: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-restore:hover {
+            background: var(--primary);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-primary);
+        }
+
+        /* ═══════════ RESPONSIVE ═══════════ */
+        @media(max-width:700px) {
+            .header {
+                padding: var(--space-md) var(--space-lg);
+                flex-wrap: wrap;
+                gap: var(--space-sm)
+            }
+
+            .header h1 {
+                font-size: 1.15rem
+            }
+
+            .header-logo {
+                width: 40px;
+                height: 40px;
+                font-size: 1.3rem
+            }
+
+            .header-badge {
+                display: none
+            }
+
+            .nav {
+                padding: var(--space-xs) var(--space-md)
+            }
+
+            .nav button {
+                padding: .6rem 1rem;
+                font-size: .85rem
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .cards {
+                grid-template-columns: 1fr
+            }
+
+            main {
+                padding: 0 var(--space-sm);
+                margin: var(--space-md) auto
+            }
+
+            .toast-container {
+                left: var(--space-md);
+                right: var(--space-md);
+                bottom: var(--space-md)
+            }
+
+            .toast {
+                min-width: auto;
+                width: 100%
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="header" role="banner">
+        <div class="header-brand">
+            <div class="header-logo" aria-hidden="true">🐾</div>
+            <div>
+                <h1>Veterinaria Amigos</h1>
+                <div class="header-sub">Dashboard de Gestión</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="header-badge">🕐 En línea</span>
+        </div>
+    </header>
+
+    <!-- ═══════════ NAVIGATION ═══════════ -->
+    <nav class="nav" role="tablist" aria-label="Módulos principales">
+        <button class="active" role="tab" aria-selected="true" aria-controls="mod-citas" id="tab-citas"
+            onclick="switchTab('citas')">📅 Citas <span class="tab-count" id="count-citas">0</span></button>
+        <button role="tab" aria-selected="false" aria-controls="mod-servicios" id="tab-servicios"
+            onclick="switchTab('servicios')">✂️ Servicios <span class="tab-count" id="count-servicios">0</span></button>
+        <button role="tab" aria-selected="false" aria-controls="mod-productos" id="tab-productos"
+            onclick="switchTab('productos')">🛍️ Productos <span class="tab-count"
+                id="count-productos">0</span></button>
+    </nav>
+
+    <main>
+        <!-- ════════════════════════════════════ MÓDULO CITAS ════════════════════════════════════ -->
+        <section class="module active" id="mod-citas" role="tabpanel" aria-labelledby="tab-citas">
+            <div class="toolbar">
+                <h2><span class="section-icon">📅</span> Gestión de Citas</h2>
+                <button class="btn btn-primary" onclick="toggleForm('citas')" aria-label="Crear nueva cita">➕ Nueva
+                    Cita</button>
+            </div>
+            <div class="form-panel" id="form-citas" role="form" aria-label="Formulario de cita">
+                <h3 id="form-citas-title">➕ Crear Cita</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label for="cita-mascota">Mascota *</label><input id="cita-mascota"
+                            required>
+                        <div class="error-msg" id="err-cita-mascota"></div>
+                    </div>
+                    <div class="form-group"><label for="cita-dueno">Dueño *</label><input id="cita-dueno" required>
+                        <div class="error-msg" id="err-cita-dueno"></div>
+                    </div>
+                    <div class="form-group"><label for="cita-fecha">Fecha *</label><input type="date" id="cita-fecha"
+                            required>
+                        <div class="error-msg" id="err-cita-fecha"></div>
+                    </div>
+                    <div class="form-group"><label for="cita-hora">Hora *</label><input type="time" id="cita-hora"
+                            required>
+                        <div class="error-msg" id="err-cita-hora"></div>
+                    </div>
+                    <div class="form-group"><label for="cita-tipo">Tipo</label><select id="cita-tipo">
+                            <option>Consulta general</option>
+                            <option>Vacunación</option>
+                            <option>Cirugía</option>
+                            <option>Emergencia</option>
+                            <option>Control</option>
+                        </select></div>
+                    <div class="form-group"><label for="cita-urgente">¿Urgente?</label><select id="cita-urgente">
+                            <option value="no">No</option>
+                            <option value="si">Sí 🔴</option>
+                        </select></div>
+                    <div class="form-group full"><label for="cita-notas">Notas</label><textarea id="cita-notas"
+                            rows="2"></textarea></div>
+                </div>
+                <input type="hidden" id="cita-edit-id">
+                <div class="form-actions">
+                    <button class="btn btn-outline" onclick="toggleForm('citas')">Cancelar</button>
+                    <button class="btn btn-primary" onclick="saveCita()">Guardar</button>
+                </div>
+            </div>
+            <div id="list-citas" class="cards"></div>
+        </section>
+
+        <!-- ════════════════════════════════════ MÓDULO SERVICIOS ════════════════════════════════════ -->
+        <section class="module" id="mod-servicios" role="tabpanel" aria-labelledby="tab-servicios">
+            <div class="toolbar">
+                <h2><span class="section-icon">✂️</span> Servicios (Peluquería / Spa)</h2>
+                <button class="btn btn-primary" onclick="toggleForm('servicios')" aria-label="Crear nuevo servicio">➕
+                    Nuevo Servicio</button>
+            </div>
+            <div class="form-panel" id="form-servicios" role="form" aria-label="Formulario de servicio">
+                <h3 id="form-servicios-title">➕ Crear Servicio</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label for="serv-nombre">Servicio *</label><select id="serv-nombre">
+                            <option>Baño completo</option>
+                            <option>Corte de pelo</option>
+                            <option>Spa relajante</option>
+                            <option>Limpieza dental</option>
+                            <option>Corte de uñas</option>
+                            <option>Tratamiento antipulgas</option>
+                        </select></div>
+                    <div class="form-group"><label for="serv-mascota">Mascota *</label><input id="serv-mascota"
+                            required>
+                        <div class="error-msg" id="err-serv-mascota"></div>
+                    </div>
+                    <div class="form-group"><label for="serv-fecha">Fecha *</label><input type="date" id="serv-fecha"
+                            required>
+                        <div class="error-msg" id="err-serv-fecha"></div>
+                    </div>
+                    <div class="form-group"><label for="serv-precio">Precio ($) *</label><input type="number"
+                            id="serv-precio" min="0" step="0.01" required>
+                        <div class="error-msg" id="err-serv-precio"></div>
+                    </div>
+                    <div class="form-group"><label for="serv-estado">Estado</label><select id="serv-estado">
+                            <option>Pendiente</option>
+                            <option>En proceso</option>
+                            <option>Completado</option>
+                        </select></div>
+                    <div class="form-group full"><label for="serv-notas">Observaciones</label><textarea id="serv-notas"
+                            rows="2"></textarea></div>
+                </div>
+                <input type="hidden" id="serv-edit-id">
+                <div class="form-actions">
+                    <button class="btn btn-outline" onclick="toggleForm('servicios')">Cancelar</button>
+                    <button class="btn btn-primary" onclick="saveServicio()">Guardar</button>
+                </div>
+            </div>
+            <div id="list-servicios" class="cards"></div>
+        </section>
+
+        <!-- ════════════════════════════════════ MÓDULO PRODUCTOS ════════════════════════════════════ -->
+        <section class="module" id="mod-productos" role="tabpanel" aria-labelledby="tab-productos">
+            <div class="toolbar">
+                <h2><span class="section-icon">🛍️</span> Tienda de Productos</h2>
+                <button class="btn btn-primary" onclick="toggleForm('productos')" aria-label="Crear nuevo producto">➕
+                    Nuevo Producto</button>
+            </div>
+            <div class="form-panel" id="form-productos" role="form" aria-label="Formulario de producto">
+                <h3 id="form-productos-title">➕ Crear Producto</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label for="prod-nombre">Nombre *</label><input id="prod-nombre" required>
+                        <div class="error-msg" id="err-prod-nombre"></div>
+                    </div>
+                    <div class="form-group"><label for="prod-categoria">Categoría</label><select id="prod-categoria">
+                            <option>Alimentos</option>
+                            <option>Medicamentos</option>
+                            <option>Accesorios</option>
+                            <option>Higiene</option>
+                            <option>Juguetes</option>
+                        </select></div>
+                    <div class="form-group"><label for="prod-precio">Precio ($) *</label><input type="number"
+                            id="prod-precio" min="0" step="0.01" required>
+                        <div class="error-msg" id="err-prod-precio"></div>
+                    </div>
+                    <div class="form-group"><label for="prod-stock">Stock *</label><input type="number" id="prod-stock"
+                            min="0" required>
+                        <div class="error-msg" id="err-prod-stock"></div>
+                    </div>
+                    <div class="form-group full"><label for="prod-desc">Descripción</label><textarea id="prod-desc"
+                            rows="2"></textarea></div>
+                </div>
+                <input type="hidden" id="prod-edit-id">
+                <div class="form-actions">
+                    <button class="btn btn-outline" onclick="toggleForm('productos')">Cancelar</button>
+                    <button class="btn btn-primary" onclick="saveProducto()">Guardar</button>
+                </div>
+            </div>
+            <div id="list-productos" class="cards"></div>
+
+            <!-- ══════ SECCIÓN ARCHIVADOS ══════ -->
+            <div class="archive-section" id="archive-section" style="display:none">
+                <div class="archive-header" onclick="toggleArchive()" role="button" tabindex="0" aria-expanded="true"
+                    aria-controls="archive-body">
+                    <h3>📦 Productos Archivados <span class="archive-count" id="count-archivados">0</span></h3>
+                    <span class="toggle-icon" id="archive-toggle-icon">▼</span>
+                </div>
+                <div class="archive-body" id="archive-body">
+                    <div id="list-archivados" class="cards"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════ MODAL CONFIRMACIÓN ═══════════ -->
+    <div class="modal-overlay" id="modal-delete" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal">
+            <h3 id="modal-title">🗑️ Confirmar</h3>
+            <p id="modal-msg">¿Estás seguro?</p>
+            <div class="modal-btns" id="modal-btns">
+                <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-danger" id="modal-confirm-btn" onclick="confirmDelete()">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ TOAST CONTAINER ═══════════ -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script>
+        /* ═══════════════════════════════════════════════
+           VETERINARIA AMIGOS — LÓGICA PRINCIPAL
+           ═══════════════════════════════════════════════ */
+
+        // ─── Utilidades ───
+        const $ = id => document.getElementById(id);
+        const LS = {
+            get(k) { try { return JSON.parse(localStorage.getItem('vet_' + k)) || []; } catch { return []; } },
+            set(k, v) { localStorage.setItem('vet_' + k, JSON.stringify(v)); }
+        };
+        function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+        // ─── Actualizar contadores en tabs ───
+        function updateCounts() {
+            $('count-citas').textContent = LS.get('citas').length;
+            $('count-servicios').textContent = LS.get('servicios').length;
+            $('count-productos').textContent = LS.get('productos').length;
+        }
+
+        // ─── Navegación por tabs ───
+        function switchTab(mod) {
+            document.querySelectorAll('.nav button').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+            document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+            $('tab-' + mod).classList.add('active');
+            $('tab-' + mod).setAttribute('aria-selected', 'true');
+            $('mod-' + mod).classList.add('active');
+        }
+
+        // ─── Toggle formularios ───
+        function toggleForm(mod) {
+            const panel = $('form-' + mod);
+            const isOpen = panel.classList.contains('open');
+            panel.classList.toggle('open');
+            if (!isOpen) { resetForm(mod); }
+        }
+        function resetForm(mod) {
+            const fields = { citas: ['cita-mascota', 'cita-dueno', 'cita-fecha', 'cita-hora', 'cita-notas'], servicios: ['serv-mascota', 'serv-fecha', 'serv-precio', 'serv-notas'], productos: ['prod-nombre', 'prod-precio', 'prod-stock', 'prod-desc'] };
+            const editIds = { citas: 'cita-edit-id', servicios: 'serv-edit-id', productos: 'prod-edit-id' };
+            const titles = { citas: '➕ Crear Cita', servicios: '➕ Crear Servicio', productos: '➕ Crear Producto' };
+            (fields[mod] || []).forEach(id => { const el = $(id); if (el) { el.value = ''; el.classList.remove('invalid'); } });
+            if (mod === 'citas') { $('cita-tipo').selectedIndex = 0; $('cita-urgente').selectedIndex = 0; }
+            if (mod === 'servicios') { $('serv-nombre').selectedIndex = 0; $('serv-estado').selectedIndex = 0; }
+            if (mod === 'productos') { $('prod-categoria').selectedIndex = 0; }
+            $(editIds[mod]).value = '';
+            $('form-' + mod + '-title').textContent = titles[mod];
+            document.querySelectorAll('#form-' + mod + ' .error-msg').forEach(e => e.textContent = '');
+        }
+
+        // ─── Validación ───
+        function validate(rules) {
+            let ok = true;
+            rules.forEach(([id, msg]) => {
+                const el = $(id), err = $('err-' + id);
+                if (!el.value.trim()) { el.classList.add('invalid'); if (err) err.textContent = msg; ok = false; }
+                else { el.classList.remove('invalid'); if (err) err.textContent = ''; }
+            });
+            return ok;
+        }
+
+        // ─── Modal de eliminación / archivado ───
+        let pendingDelete = { mod: null, id: null, action: 'delete' };
+        function askDelete(mod, id, name) {
+            pendingDelete = { mod, id, action: 'delete' };
+            if (mod === 'productos') {
+                // Productos: archivar primero en vez de eliminar directamente
+                $('modal-title').textContent = '📦 Archivar Producto';
+                $('modal-msg').textContent = `"${name}" será archivado. Podrás recuperarlo o eliminarlo permanentemente desde la sección de archivados.`;
+                $('modal-btns').innerHTML = `<button class="btn btn-outline" onclick="closeModal()">Cancelar</button><button class="btn btn-accent" onclick="confirmDelete()" style="color:var(--text)">📦 Archivar</button>`;
+            } else {
+                $('modal-title').textContent = '🗑️ Confirmar Eliminación';
+                $('modal-msg').textContent = `¿Eliminar "${name}"? Esta acción se puede deshacer por unos segundos.`;
+                $('modal-btns').innerHTML = `<button class="btn btn-outline" onclick="closeModal()">Cancelar</button><button class="btn btn-danger" onclick="confirmDelete()">Eliminar</button>`;
+            }
+            $('modal-delete').classList.add('open');
+        }
+        function askDeletePermanent(id, name) {
+            pendingDelete = { mod: 'productos_perm', id, action: 'delete_permanent' };
+            $('modal-title').textContent = '🗑️ Eliminar Permanentemente';
+            $('modal-msg').textContent = `¿Eliminar "${name}" de forma permanente? Esta acción NO se puede deshacer.`;
+            $('modal-btns').innerHTML = `<button class="btn btn-outline" onclick="closeModal()">Cancelar</button><button class="btn btn-danger" onclick="confirmDelete()">🗑️ Eliminar Permanente</button>`;
+            $('modal-delete').classList.add('open');
+        }
+        function closeModal() { $('modal-delete').classList.remove('open'); }
+        function confirmDelete() {
+            const { mod, id, action } = pendingDelete;
+            closeModal();
+            if (mod === 'citas') deleteCita(id);
+            else if (mod === 'servicios') deleteServicio(id);
+            else if (mod === 'productos') archiveProducto(id);
+            else if (mod === 'productos_perm') deletePermanente(id);
+        }
+
+        // ─── Toast con Undo (mejorado con colores) ───
+        function showToast(msg, undoFn) {
+            const t = document.createElement('div');
+            // Detectar tipo de toast según contenido
+            let cls = 'toast-info';
+            if (msg.includes('✅') || msg.includes('actualiza')) cls = 'toast-success';
+            if (msg.includes('🗑️') || msg.includes('elimina')) cls = 'toast-danger';
+            t.className = 'toast ' + cls;
+            t.innerHTML = `<span>${msg}</span>` + (undoFn ? `<button class="undo-btn" aria-label="Deshacer">Deshacer</button>` : '');
+            $('toast-container').appendChild(t);
+            let timer = setTimeout(() => { t.classList.add('removing'); setTimeout(() => t.remove(), 300); }, 6000);
+            if (undoFn) t.querySelector('.undo-btn').onclick = () => { clearTimeout(timer); undoFn(); t.remove(); showToast('✅ Acción deshecha'); };
+        }
+
+        /* ═══════════════════════════════════════
+           MÓDULO: CITAS
+           ═══════════════════════════════════════ */
+        function saveCita() {
+            if (!validate([['cita-mascota', 'Requerido'], ['cita-dueno', 'Requerido'], ['cita-fecha', 'Requerido'], ['cita-hora', 'Requerido']])) return;
+            const data = LS.get('citas');
+            const obj = { id: $('cita-edit-id').value || uid(), mascota: $('cita-mascota').value.trim(), dueno: $('cita-dueno').value.trim(), fecha: $('cita-fecha').value, hora: $('cita-hora').value, tipo: $('cita-tipo').value, urgente: $('cita-urgente').value === 'si', notas: $('cita-notas').value.trim() };
+            const idx = data.findIndex(c => c.id === obj.id);
+            if (idx > -1) { data[idx] = obj; showToast('✏️ Cita actualizada'); } else { data.push(obj); showToast('✅ Cita creada'); }
+            LS.set('citas', data); toggleForm('citas'); renderCitas();
+        }
+        function editCita(id) {
+            const c = LS.get('citas').find(x => x.id === id); if (!c) return;
+            $('cita-edit-id').value = c.id; $('cita-mascota').value = c.mascota; $('cita-dueno').value = c.dueno; $('cita-fecha').value = c.fecha; $('cita-hora').value = c.hora; $('cita-tipo').value = c.tipo; $('cita-urgente').value = c.urgente ? 'si' : 'no'; $('cita-notas').value = c.notas || '';
+            $('form-citas-title').textContent = '✏️ Editar Cita';
+            if (!$('form-citas').classList.contains('open')) $('form-citas').classList.add('open');
+        }
+        function deleteCita(id) {
+            let data = LS.get('citas'); const removed = data.find(x => x.id === id);
+            data = data.filter(x => x.id !== id); LS.set('citas', data); renderCitas();
+            showToast('🗑️ Cita eliminada', () => { const d = LS.get('citas'); d.push(removed); LS.set('citas', d); renderCitas(); });
+        }
+        function renderCitas() {
+            const data = LS.get('citas'), el = $('list-citas');
+            updateCounts();
+            if (!data.length) { el.innerHTML = '<div class="empty-state"><span>📅</span><p>No hay citas registradas. ¡Crea la primera!</p></div>'; return; }
+            el.innerHTML = data.map(c => `<div class="card ${c.urgente ? 'urgent' : ''}">
+    <div class="card-title">${c.urgente ? '<span class="badge-urgent">🔴 Urgente</span>' : ''} ${c.mascota}</div>
+    <div class="card-info">👤 ${c.dueno}</div>
+    <div class="card-info">📅 ${c.fecha} — 🕐 ${c.hora}</div>
+    <div class="card-info">🏷️ ${c.tipo}</div>
+    ${c.notas ? `<div class="card-info" style="font-style:italic">"${c.notas}"</div>` : ''}
+    <div class="card-actions">
+      <button class="btn btn-outline btn-sm" onclick="editCita('${c.id}')" aria-label="Editar cita de ${c.mascota}">✏️ Editar</button>
+      <button class="btn btn-danger btn-sm" onclick="askDelete('citas','${c.id}','${c.mascota}')" aria-label="Eliminar cita de ${c.mascota}">🗑️</button>
+    </div></div>`).join('');
+        }
+
+        /* ═══════════════════════════════════════
+           MÓDULO: SERVICIOS
+           ═══════════════════════════════════════ */
+        function saveServicio() {
+            if (!validate([['serv-mascota', 'Requerido'], ['serv-fecha', 'Requerido'], ['serv-precio', 'Requerido']])) return;
+            const data = LS.get('servicios');
+            const obj = { id: $('serv-edit-id').value || uid(), nombre: $('serv-nombre').value, mascota: $('serv-mascota').value.trim(), fecha: $('serv-fecha').value, precio: parseFloat($('serv-precio').value), estado: $('serv-estado').value, notas: $('serv-notas').value.trim() };
+            const idx = data.findIndex(s => s.id === obj.id);
+            if (idx > -1) { data[idx] = obj; showToast('✏️ Servicio actualizado'); } else { data.push(obj); showToast('✅ Servicio registrado'); }
+            LS.set('servicios', data); toggleForm('servicios'); renderServicios();
+        }
+        function editServicio(id) {
+            const s = LS.get('servicios').find(x => x.id === id); if (!s) return;
+            $('serv-edit-id').value = s.id; $('serv-nombre').value = s.nombre; $('serv-mascota').value = s.mascota; $('serv-fecha').value = s.fecha; $('serv-precio').value = s.precio; $('serv-estado').value = s.estado; $('serv-notas').value = s.notas || '';
+            $('form-servicios-title').textContent = '✏️ Editar Servicio';
+            if (!$('form-servicios').classList.contains('open')) $('form-servicios').classList.add('open');
+        }
+        function deleteServicio(id) {
+            let data = LS.get('servicios'); const removed = data.find(x => x.id === id);
+            data = data.filter(x => x.id !== id); LS.set('servicios', data); renderServicios();
+            showToast('🗑️ Servicio eliminado', () => { const d = LS.get('servicios'); d.push(removed); LS.set('servicios', d); renderServicios(); });
+        }
+        function renderServicios() {
+            const data = LS.get('servicios'), el = $('list-servicios');
+            updateCounts();
+            if (!data.length) { el.innerHTML = '<div class="empty-state"><span>✂️</span><p>No hay servicios registrados.</p></div>'; return; }
+            const estadoColor = { 'Pendiente': '#e17055', 'En proceso': '#fdcb6e', 'Completado': '#00b894' };
+            el.innerHTML = data.map(s => `<div class="card">
+    <div class="card-title">🎟️ ${s.nombre}</div>
+    <div class="card-info">🐾 ${s.mascota}</div>
+    <div class="card-info">📅 ${s.fecha} — 💲 $${s.precio.toFixed(2)}</div>
+    <div class="card-info"><span style="background:${estadoColor[s.estado] || '#dfe6e9'};padding:2px 10px;border-radius:var(--radius-pill);font-size:.78rem;font-weight:600">${s.estado}</span></div>
+    ${s.notas ? `<div class="card-info" style="font-style:italic">"${s.notas}"</div>` : ''}
+    <div class="card-actions">
+      <button class="btn btn-outline btn-sm" onclick="editServicio('${s.id}')" aria-label="Editar servicio ${s.nombre}">✏️ Editar</button>
+      <button class="btn btn-danger btn-sm" onclick="askDelete('servicios','${s.id}','${s.nombre}')" aria-label="Eliminar servicio ${s.nombre}">🗑️</button>
+    </div></div>`).join('');
+        }
+
+        /* ═══════════════════════════════════════
+           MÓDULO: PRODUCTOS
+           ═══════════════════════════════════════ */
+        function saveProducto() {
+            if (!validate([['prod-nombre', 'Requerido'], ['prod-precio', 'Requerido'], ['prod-stock', 'Requerido']])) return;
+            const data = LS.get('productos');
+            const obj = { id: $('prod-edit-id').value || uid(), nombre: $('prod-nombre').value.trim(), categoria: $('prod-categoria').value, precio: parseFloat($('prod-precio').value), stock: parseInt($('prod-stock').value), desc: $('prod-desc').value.trim() };
+            const idx = data.findIndex(p => p.id === obj.id);
+            if (idx > -1) { data[idx] = obj; showToast('✏️ Producto actualizado'); } else { data.push(obj); showToast('✅ Producto agregado'); }
+            LS.set('productos', data); toggleForm('productos'); renderProductos();
+        }
+        function editProducto(id) {
+            const p = LS.get('productos').find(x => x.id === id); if (!p) return;
+            $('prod-edit-id').value = p.id; $('prod-nombre').value = p.nombre; $('prod-categoria').value = p.categoria; $('prod-precio').value = p.precio; $('prod-stock').value = p.stock; $('prod-desc').value = p.desc || '';
+            $('form-productos-title').textContent = '✏️ Editar Producto';
+            if (!$('form-productos').classList.contains('open')) $('form-productos').classList.add('open');
+        }
+        // ─── Archivar producto (en vez de eliminar directo) ───
+        function archiveProducto(id) {
+            let data = LS.get('productos');
+            const removed = data.find(x => x.id === id);
+            if (!removed) return;
+            removed.archivedAt = new Date().toISOString().slice(0, 10);
+            data = data.filter(x => x.id !== id);
+            LS.set('productos', data);
+            const arch = LS.get('productos_arch');
+            arch.push(removed);
+            LS.set('productos_arch', arch);
+            renderProductos(); renderArchivados();
+            showToast('📦 Producto archivado', () => {
+                // Undo: restaurar de archivo a productos
+                let a = LS.get('productos_arch');
+                const item = a.find(x => x.id === id);
+                a = a.filter(x => x.id !== id);
+                LS.set('productos_arch', a);
+                if (item) { delete item.archivedAt; const d = LS.get('productos'); d.push(item); LS.set('productos', d); }
+                renderProductos(); renderArchivados();
+            });
+        }
+
+        // ─── Restaurar producto desde archivo ───
+        function restoreProducto(id) {
+            let arch = LS.get('productos_arch');
+            const item = arch.find(x => x.id === id);
+            if (!item) return;
+            arch = arch.filter(x => x.id !== id);
+            LS.set('productos_arch', arch);
+            delete item.archivedAt;
+            const data = LS.get('productos');
+            data.push(item);
+            LS.set('productos', data);
+            renderProductos(); renderArchivados();
+            showToast('✅ Producto restaurado');
+        }
+
+        // ─── Eliminar permanentemente desde archivo ───
+        function deletePermanente(id) {
+            let arch = LS.get('productos_arch');
+            const removed = arch.find(x => x.id === id);
+            arch = arch.filter(x => x.id !== id);
+            LS.set('productos_arch', arch);
+            renderArchivados();
+            showToast('🗑️ Producto eliminado permanentemente', () => {
+                const a = LS.get('productos_arch');
+                a.push(removed);
+                LS.set('productos_arch', a);
+                renderArchivados();
+            });
+        }
+
+        // ─── Toggle sección de archivados ───
+        function toggleArchive() {
+            const body = $('archive-body');
+            const icon = $('archive-toggle-icon');
+            const header = document.querySelector('.archive-header');
+            body.classList.toggle('collapsed');
+            const isCollapsed = body.classList.contains('collapsed');
+            icon.textContent = isCollapsed ? '▶' : '▼';
+            header.setAttribute('aria-expanded', !isCollapsed);
+        }
+
+        function renderProductos() {
+            const data = LS.get('productos'), el = $('list-productos');
+            updateCounts();
+            if (!data.length) { el.innerHTML = '<div class="empty-state"><span>🛍️</span><p>No hay productos en la tienda.</p></div>'; return; }
+            el.innerHTML = data.map(p => `<div class="card">
+    <div class="card-title">🛍️ ${p.nombre}</div>
+    <div class="card-info">📂 ${p.categoria}</div>
+    <div class="card-info">💲 $${p.precio.toFixed(2)} — 📦 Stock: <strong style="color:${p.stock < 5 ? 'var(--danger)' : 'var(--primary)'}">${p.stock}</strong></div>
+    ${p.desc ? `<div class="card-info" style="font-style:italic">"${p.desc}"</div>` : ''}
+    <div class="card-actions">
+      <button class="btn btn-outline btn-sm" onclick="editProducto('${p.id}')" aria-label="Editar producto ${p.nombre}">✏️ Editar</button>
+      <button class="btn btn-danger btn-sm" onclick="askDelete('productos','${p.id}','${p.nombre}')" aria-label="Archivar producto ${p.nombre}">📦 Archivar</button>
+    </div></div>`).join('');
+        }
+
+        // ─── Renderizar productos archivados ───
+        function renderArchivados() {
+            const data = LS.get('productos_arch');
+            const section = $('archive-section');
+            const el = $('list-archivados');
+            $('count-archivados').textContent = data.length;
+            if (!data.length) { section.style.display = 'none'; return; }
+            section.style.display = 'block';
+            el.innerHTML = data.map(p => `<div class="card archived">
+    <div class="card-title"><span class="badge-archived">📦 Archivado</span> ${p.nombre}</div>
+    <div class="card-info">📂 ${p.categoria}</div>
+    <div class="card-info">💲 $${p.precio.toFixed(2)} — 📦 Stock: ${p.stock}</div>
+    <div class="card-info">🗓️ Archivado: ${p.archivedAt || '—'}</div>
+    ${p.desc ? `<div class="card-info" style="font-style:italic">"${p.desc}"</div>` : ''}
+    <div class="card-actions">
+      <button class="btn btn-restore btn-sm" onclick="restoreProducto('${p.id}')" aria-label="Restaurar producto ${p.nombre}">♻️ Restaurar</button>
+      <button class="btn btn-danger btn-sm" onclick="askDeletePermanent('${p.id}','${p.nombre}')" aria-label="Eliminar permanentemente ${p.nombre}">🗑️ Eliminar</button>
+    </div></div>`).join('');
+            updateCounts();
+        }
+
+        /* ═══════════════════════════════════════
+           INICIALIZACIÓN
+           ═══════════════════════════════════════ */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCitas(); renderServicios(); renderProductos(); renderArchivados();
+            updateCounts();
+            // Cerrar modal con Escape
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+            // Cerrar modal click fuera
+            $('modal-delete').addEventListener('click', e => { if (e.target === $('modal-delete')) closeModal(); });
+        });
+    </script>
+</body>
+
+</html>
