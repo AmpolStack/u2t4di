@@ -18,20 +18,28 @@
         }
 
         :root {
-            --primary: #2B7A78;
-            --primary-light: #3aafa9;
-            --primary-dark: #1f5f5d;
-            --primary-glow: rgba(43, 122, 120, .18);
-            --accent: #F2C57C;
-            --accent-dark: #d4a44e;
+            /* Paleta principal — regla 60-30-10 */
+            --primary: #287471;
+            --primary-light: #3a9e9b;
+            --primary-dark: #1e5956;
+            --primary-glow: rgba(40, 116, 113, .18);
+            --secondary: #74282B;
+            --secondary-light: #9a3e41;
+            --secondary-dark: #5a1f22;
+            --secondary-glow: rgba(116, 40, 43, .12);
+            --accent: #E6A020;
+            --accent-dark: #c98a18;
             --accent-light: #fdf3e0;
-            --danger: #E94B3C;
-            --danger-light: #fce4e2;
-            --success: #2B7A78;
-            --success-light: #e0f5f4;
-            --bg: #f0f4f3;
+            --danger: #C13A3A;
+            --danger-light: #f5e0e0;
+            --success: #2e7d5e;
+            --success-light: #e0f5eb;
+            --info: #3A7CA5;
+            --info-light: #e0eff8;
+            /* Neutros (60% de la interfaz) */
+            --bg: #FFFFFF;
             --surface: #ffffff;
-            --surface-alt: #f8fafa;
+            --surface-alt: #f8f9fa;
             --text: #1e2d2b;
             --text-light: #5a6b69;
             --text-muted: #8a9c9a;
@@ -41,7 +49,8 @@
             --shadow-sm: 0 1px 3px rgba(0, 0, 0, .06);
             --shadow: 0 4px 16px rgba(0, 0, 0, .07);
             --shadow-lg: 0 8px 32px rgba(0, 0, 0, .1);
-            --shadow-primary: 0 4px 14px rgba(43, 122, 120, .25);
+            --shadow-primary: 0 4px 14px rgba(40, 116, 113, .25);
+            --shadow-secondary: 0 4px 14px rgba(116, 40, 43, .2);
             --transition: .2s cubic-bezier(.4, 0, .2, 1);
             --space-xs: .25rem;
             --space-sm: .5rem;
@@ -53,7 +62,7 @@
 
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: var(--bg);
+            background: linear-gradient(180deg, #f0f7f6 0%, var(--bg) 40%, var(--bg) 100%);
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh
@@ -89,7 +98,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 4px 20px rgba(31, 95, 93, .3);
+            box-shadow: 0 4px 20px rgba(30, 89, 86, .3);
         }
 
         .header-brand {
@@ -102,13 +111,14 @@
             width: 48px;
             height: 48px;
             border-radius: var(--radius);
-            background: rgba(255, 255, 255, .15);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
             backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.6rem;
-            border: 2px solid rgba(255, 255, 255, .2);
+            border: 2px solid rgba(255, 255, 255, .3);
+            box-shadow: 0 2px 12px rgba(230, 160, 32, .35);
         }
 
         .header h1 {
@@ -131,24 +141,26 @@
         }
 
         .header-badge {
-            background: rgba(255, 255, 255, .15);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
             backdrop-filter: blur(8px);
             padding: .4rem .9rem;
             border-radius: var(--radius-pill);
             font-size: .78rem;
             font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, .2)
+            border: 1px solid rgba(255, 255, 255, .25);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(230, 160, 32, .3);
         }
 
         /* ═══════════ NAV TABS (mejorado) ═══════════ */
         .nav {
             display: flex;
             gap: var(--space-xs);
-            background: var(--surface);
+            background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary) 100%);
             padding: var(--space-sm) var(--space-xl);
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-lg);
             overflow-x: auto;
-            border-bottom: 1px solid rgba(0, 0, 0, .05);
+            border-bottom: 3px solid var(--accent);
         }
 
         .nav button {
@@ -156,39 +168,51 @@
             border-radius: var(--radius) var(--radius) 4px 4px;
             font-weight: 600;
             font-size: .95rem;
-            color: var(--text-light);
+            color: rgba(255, 255, 255, .75);
             transition: var(--transition);
             white-space: nowrap;
             display: flex;
             align-items: center;
             gap: .5rem;
             position: relative;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .12);
         }
 
         .nav button:hover {
-            color: var(--primary);
-            background: var(--primary-glow)
+            color: #fff;
+            background: rgba(255, 255, 255, .18);
+            border-color: rgba(255, 255, 255, .25);
         }
 
         .nav button:focus-visible {
-            outline: 2px solid var(--primary);
+            outline: 2px solid var(--accent);
             outline-offset: 2px
         }
 
         .nav button.active {
-            color: #fff;
-            background: var(--primary);
-            box-shadow: var(--shadow-primary);
+            color: var(--primary-dark);
+            background: #fff;
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
         }
 
         .nav button.active:hover {
-            background: var(--primary-dark)
+            background: var(--accent-light)
+        }
+
+        /* Secondary variant for nav */
+        .nav button.active-secondary {
+            color: #fff;
+            background: var(--secondary);
+            box-shadow: var(--shadow-secondary);
+            border-color: var(--secondary-dark);
         }
 
         /* Counter badges en tabs */
         .tab-count {
-            background: rgba(0, 0, 0, .12);
-            color: currentColor;
+            background: rgba(255, 255, 255, .2);
+            color: #fff;
             font-size: .7rem;
             font-weight: 700;
             padding: .15rem .5rem;
@@ -199,7 +223,12 @@
         }
 
         .nav button.active .tab-count {
-            background: rgba(255, 255, 255, .25);
+            background: var(--primary);
+            color: #fff
+        }
+
+        .nav button.active-secondary .tab-count {
+            background: var(--secondary-dark);
             color: #fff
         }
 
@@ -238,13 +267,17 @@
             align-items: center;
             flex-wrap: wrap;
             gap: var(--space-md);
-            margin-bottom: var(--space-lg)
+            margin-bottom: var(--space-lg);
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--primary-glow) 0%, rgba(230, 160, 32, .06) 100%);
+            border: 1px solid var(--primary-glow);
         }
 
         .toolbar h2 {
             font-size: 1.35rem;
-            color: var(--primary-dark);
-            font-weight: 700;
+            color: var(--primary);
+            font-weight: 800;
             display: flex;
             align-items: center;
             gap: .5rem
@@ -254,11 +287,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            background: var(--primary-glow);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #fff;
+            box-shadow: var(--shadow-primary);
         }
 
         /* ═══════════ BOTONES (mejorado con focus + hover) ═══════════ */
@@ -293,50 +328,53 @@
         }
 
         .btn-primary {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: #fff;
             box-shadow: var(--shadow-sm)
         }
 
         .btn-primary:hover {
-            background: var(--primary-dark);
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
             box-shadow: var(--shadow-primary);
             transform: translateY(-1px)
         }
 
         .btn-accent {
-            background: var(--accent);
-            color: var(--text);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: #fff;
             box-shadow: var(--shadow-sm)
         }
 
         .btn-accent:hover {
-            background: var(--accent-dark);
-            transform: translateY(-1px)
+            background: linear-gradient(135deg, var(--accent-dark) 0%, #b8860b 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(230, 160, 32, .35);
         }
 
         .btn-danger {
-            background: var(--danger);
+            background: linear-gradient(135deg, var(--danger) 0%, #d44a4a 100%);
             color: #fff;
             box-shadow: var(--shadow-sm)
         }
 
         .btn-danger:hover {
-            background: #c0392b;
-            box-shadow: 0 4px 14px rgba(233, 75, 60, .3);
+            background: linear-gradient(135deg, #a03030 0%, var(--danger) 100%);
+            box-shadow: 0 4px 14px rgba(193, 58, 58, .35);
             transform: translateY(-1px)
         }
 
         .btn-outline {
             border: 2px solid var(--primary);
-            color: var(--primary)
+            color: var(--primary);
+            background: transparent;
         }
 
         .btn-outline:hover {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: #fff;
             box-shadow: var(--shadow-primary);
-            transform: translateY(-1px)
+            transform: translateY(-1px);
+            border-color: transparent;
         }
 
         .btn-sm {
@@ -358,18 +396,42 @@
             box-shadow: var(--shadow);
             padding: var(--space-lg);
             transition: var(--transition);
-            border-left: 4px solid var(--primary);
+            border-left: 5px solid var(--primary);
+            border-top: 2px solid var(--primary-glow);
             position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 50%, var(--accent) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover::before {
+            opacity: 1
         }
 
         .card:hover {
             transform: translateY(-4px);
-            box-shadow: var(--shadow-lg)
+            box-shadow: var(--shadow-lg), 0 0 0 1px var(--primary-glow)
         }
 
         .card.urgent {
             border-left-color: var(--danger);
-            background: linear-gradient(135deg, var(--surface) 92%, var(--danger-light))
+            border-top-color: var(--danger);
+            background: linear-gradient(135deg, var(--surface) 85%, var(--danger-light) 100%);
+        }
+
+        .card.urgent::before {
+            background: linear-gradient(90deg, var(--danger) 0%, #ff7675 100%);
+            opacity: 1;
         }
 
         .card-title {
@@ -378,7 +440,8 @@
             margin-bottom: var(--space-sm);
             display: flex;
             align-items: center;
-            gap: .5rem
+            gap: .5rem;
+            color: var(--primary-dark);
         }
 
         .card-info {
@@ -387,7 +450,13 @@
             margin-bottom: .2rem;
             display: flex;
             align-items: center;
-            gap: .3rem
+            gap: .3rem;
+            padding: .25rem 0;
+        }
+
+        .card-info strong {
+            color: var(--primary);
+            font-weight: 600;
         }
 
         .card-actions {
@@ -396,11 +465,11 @@
             margin-top: var(--space-md);
             justify-content: flex-end;
             padding-top: var(--space-sm);
-            border-top: 1px solid rgba(0, 0, 0, .05)
+            border-top: 2px solid var(--primary-glow)
         }
 
         .badge-urgent {
-            background: var(--danger);
+            background: linear-gradient(135deg, var(--danger) 0%, var(--danger-light) 100%);
             color: #fff;
             font-size: .7rem;
             padding: .2rem .55rem;
@@ -409,19 +478,26 @@
             display: inline-flex;
             align-items: center;
             gap: .2rem;
-            box-shadow: 0 2px 8px rgba(233, 75, 60, .3)
+            box-shadow: 0 2px 8px rgba(193, 58, 58, .35);
+            animation: pulse-urgent 2s infinite;
+        }
+
+        @keyframes pulse-urgent {
+            0%, 100% { box-shadow: 0 2px 8px rgba(193, 58, 58, .35); }
+            50% { box-shadow: 0 2px 16px rgba(193, 58, 58, .55); }
         }
 
         /* ═══════════ FORMS (mejorado) ═══════════ */
         .form-panel {
-            background: var(--surface);
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
             border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
+            box-shadow: var(--shadow-lg), 0 0 0 1px var(--primary-glow);
             padding: var(--space-xl);
             margin-bottom: var(--space-lg);
             display: none;
             animation: fadeIn .3s ease;
-            border-top: 3px solid var(--accent);
+            border-top: 4px solid var(--primary);
+            border-left: 2px solid var(--primary-glow);
         }
 
         .form-panel.open {
@@ -430,9 +506,14 @@
 
         .form-panel h3 {
             margin-bottom: var(--space-md);
-            color: var(--primary-dark);
-            font-size: 1.15rem;
-            font-weight: 700
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding-bottom: var(--space-sm);
+            border-bottom: 2px solid var(--primary-glow);
         }
 
         .form-grid {
@@ -452,33 +533,45 @@
         }
 
         .form-group label {
-            font-weight: 600;
+            font-weight: 700;
             font-size: .85rem;
-            color: var(--text-light)
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: .3rem;
+        }
+
+        .form-group label::before {
+            content: '';
+            width: 3px;
+            height: 14px;
+            background: var(--primary);
+            border-radius: 2px;
         }
 
         .form-group input,
         .form-group select,
         .form-group textarea {
-            padding: .6rem .85rem;
+            padding: .65rem .9rem;
             border: 2px solid #dfe6e9;
             border-radius: 10px;
             transition: var(--transition);
             outline: none;
-            background: var(--surface-alt);
+            background: #fff;
+            font-weight: 500;
         }
 
         .form-group input:hover,
         .form-group select:hover,
         .form-group textarea:hover {
-            border-color: #b2bec3
+            border-color: var(--primary-light)
         }
 
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px var(--primary-glow);
+            box-shadow: 0 0 0 4px var(--primary-glow), 0 2px 8px rgba(40, 116, 113, .12);
             background: #fff
         }
 
@@ -506,8 +599,8 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, .5);
-            backdrop-filter: blur(4px);
+            background: linear-gradient(135deg, rgba(30, 89, 86, .6) 0%, rgba(0, 0, 0, .5) 100%);
+            backdrop-filter: blur(6px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -526,13 +619,15 @@
             max-width: 420px;
             width: 90%;
             text-align: center;
-            box-shadow: var(--shadow-lg)
+            box-shadow: var(--shadow-lg);
+            border-top: 4px solid var(--danger);
         }
 
         .modal h3 {
             margin-bottom: var(--space-sm);
             font-size: 1.2rem;
-            font-weight: 700
+            font-weight: 700;
+            color: var(--danger);
         }
 
         .modal p {
@@ -575,9 +670,9 @@
 
         /* Colores de toast */
         .toast.toast-success {
-            background: var(--primary-dark);
+            background: var(--success);
             color: #fff;
-            border-left: 4px solid var(--accent)
+            border-left: 4px solid var(--primary)
         }
 
         .toast.toast-danger {
@@ -587,7 +682,7 @@
         }
 
         .toast.toast-info {
-            background: #2d3436;
+            background: var(--info);
             color: #fff;
             border-left: 4px solid var(--primary-light)
         }
@@ -643,26 +738,33 @@
         .empty-state {
             text-align: center;
             padding: 4rem var(--space-lg);
-            color: var(--text-muted)
+            color: var(--text-muted);
+            background: linear-gradient(180deg, transparent 0%, var(--primary-glow) 100%);
+            border-radius: var(--radius-lg);
+            border: 2px dashed var(--primary-light);
         }
 
         .empty-state span {
             font-size: 3.5rem;
             display: block;
             margin-bottom: var(--space-md);
-            filter: grayscale(.3)
+            filter: none;
         }
 
         .empty-state p {
             font-size: 1rem;
-            font-weight: 500
+            font-weight: 600;
+            color: var(--primary);
         }
 
         /* ═══════════ SECCIÓN ARCHIVADOS ═══════════ */
         .archive-section {
             margin-top: var(--space-2xl);
-            border-top: 2px dashed #b2bec3;
+            border-top: 3px dashed var(--secondary-light);
             padding-top: var(--space-xl);
+            background: linear-gradient(180deg, transparent 0%, var(--secondary-glow) 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
         }
 
         .archive-header {
@@ -672,19 +774,22 @@
             margin-bottom: var(--space-md);
             cursor: pointer;
             user-select: none;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius);
+            background: var(--secondary-glow);
         }
 
         .archive-header h3 {
             font-size: 1.1rem;
-            color: var(--text-light);
-            font-weight: 600;
+            color: var(--secondary);
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: .5rem;
         }
 
         .archive-header .archive-count {
-            background: var(--text-muted);
+            background: var(--secondary);
             color: #fff;
             font-size: .7rem;
             font-weight: 700;
@@ -697,7 +802,7 @@
         .archive-header .toggle-icon {
             font-size: 1.2rem;
             transition: var(--transition);
-            color: var(--text-muted);
+            color: var(--secondary);
         }
 
         .archive-body {
@@ -736,15 +841,170 @@
         }
 
         .btn-restore {
-            background: var(--primary-light);
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
             color: #fff;
             box-shadow: var(--shadow-sm);
         }
 
         .btn-restore:hover {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             transform: translateY(-1px);
             box-shadow: var(--shadow-primary);
+        }
+
+        /* ═══════════ VARIACIONES POR MÓDULO ═══════════ */
+
+        /* ── Módulo Citas: acento danger en borde izquierdo ── */
+        #mod-citas .card {
+            border-left-color: var(--primary);
+            border-top-color: var(--primary);
+        }
+        #mod-citas .card.urgent {
+            border-left-color: var(--danger);
+            border-top-color: var(--danger);
+        }
+        #mod-citas .toolbar {
+            background: linear-gradient(135deg, var(--primary-glow) 0%, var(--danger-light) 30%, transparent 100%);
+            border-color: var(--danger);
+        }
+        #mod-citas .toolbar h2 {
+            color: var(--danger);
+        }
+        #mod-citas .toolbar h2 .section-icon {
+            background: linear-gradient(135deg, var(--danger) 0%, #ff7675 100%);
+        }
+        #mod-citas .form-panel {
+            border-top-color: var(--danger);
+        }
+        #mod-citas .form-panel h3 {
+            color: var(--danger);
+            border-bottom-color: var(--danger-light);
+        }
+
+        /* ── Módulo Servicios (Peluquería / SPA): colores estándar primarios ── */
+        #mod-servicios .card {
+            border-left-color: var(--primary);
+            border-top-color: var(--primary);
+        }
+        #mod-servicios .card:hover {
+            border-left-color: var(--primary-light);
+        }
+        #mod-servicios .toolbar {
+            background: linear-gradient(135deg, var(--primary-glow) 0%, rgba(58, 158, 155, .08) 100%);
+            border-color: var(--primary);
+        }
+        #mod-servicios .toolbar h2 {
+            color: var(--primary);
+        }
+        #mod-servicios .toolbar h2 .section-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+        #mod-servicios .form-panel {
+            border-top-color: var(--primary);
+        }
+        #mod-servicios .form-panel h3 {
+            color: var(--primary);
+            border-bottom-color: var(--primary-light);
+        }
+
+        /* ── Módulo Tienda: destaca con secundario (#74282B) ── */
+        #mod-productos .card {
+            border-left-color: var(--secondary);
+            border-top-color: var(--secondary);
+        }
+        #mod-productos .card:hover {
+            border-left-color: var(--secondary-light);
+            border-top-color: var(--secondary-light);
+        }
+        #mod-productos .card::before {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--secondary-light) 50%, var(--accent) 100%);
+        }
+        #mod-productos .toolbar {
+            background: linear-gradient(135deg, var(--secondary-glow) 0%, rgba(230, 160, 32, .08) 100%);
+            border-color: var(--secondary);
+        }
+        #mod-productos .toolbar h2 {
+            color: var(--secondary);
+        }
+        #mod-productos .toolbar h2 .section-icon {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            color: #fff;
+        }
+        #mod-productos .form-panel {
+            border-top-color: var(--secondary);
+            border-left-color: var(--secondary-glow);
+        }
+        #mod-productos .form-panel h3 {
+            color: var(--secondary);
+            border-bottom-color: var(--secondary-light);
+        }
+        #mod-productos .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+        }
+        #mod-productos .btn-primary:hover {
+            background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--secondary) 100%);
+            box-shadow: var(--shadow-secondary);
+        }
+        #mod-productos .btn-outline {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        #mod-productos .btn-outline:hover {
+            background: var(--secondary);
+            color: #fff;
+            box-shadow: var(--shadow-secondary);
+        }
+        #mod-productos .form-group label::before {
+            background: var(--secondary);
+        }
+        #mod-productos .form-group label {
+            color: var(--secondary-dark);
+        }
+        #mod-productos .form-group input:focus,
+        #mod-productos .form-group select:focus,
+        #mod-productos .form-group textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px var(--secondary-glow), 0 2px 8px rgba(116, 40, 43, .12);
+        }
+        #mod-productos .card-actions {
+            border-top-color: var(--secondary-glow);
+        }
+        #mod-productos .card-actions .btn-outline {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        #mod-productos .card-actions .btn-outline:hover {
+            background: var(--secondary);
+            color: #fff;
+        }
+        /* Tienda: botones de acción con secundario */
+        #mod-productos .btn-restore {
+            background: var(--secondary-light);
+        }
+        #mod-productos .btn-restore:hover {
+            background: var(--secondary);
+            box-shadow: var(--shadow-secondary);
+        }
+        /* Tienda: archivados con secundario */
+        #mod-productos .archive-section {
+            border-top-color: var(--secondary);
+        }
+        #mod-productos .archive-header {
+            background: var(--secondary-glow);
+        }
+        #mod-productos .archive-header h3 {
+            color: var(--secondary);
+        }
+        #mod-productos .archive-header .archive-count {
+            background: var(--secondary);
+        }
+        #mod-productos .card.archived {
+            border-left-color: var(--secondary-light);
+            border-top-color: var(--secondary-glow);
+        }
+        #mod-productos .badge-archived {
+            background: var(--secondary);
+            color: #fff;
         }
 
         /* ═══════════ RESPONSIVE ═══════════ */
@@ -1022,6 +1282,12 @@
             document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
             $('tab-' + mod).classList.add('active');
             $('tab-' + mod).setAttribute('aria-selected', 'true');
+            // Productos tab usa estilo secundario
+            if (mod === 'productos') {
+                $('tab-' + mod).classList.add('active-secondary');
+            } else {
+                $('tab-productos')?.classList.remove('active-secondary');
+            }
             $('mod-' + mod).classList.add('active');
         }
 
@@ -1129,16 +1395,26 @@
             const data = LS.get('citas'), el = $('list-citas');
             updateCounts();
             if (!data.length) { el.innerHTML = '<div class="empty-state"><span>📅</span><p>No hay citas registradas. ¡Crea la primera!</p></div>'; return; }
-            el.innerHTML = data.map(c => `<div class="card ${c.urgente ? 'urgent' : ''}">
+            el.innerHTML = data.map(c => {
+                const tipoColor = {
+                    'Consulta general': 'var(--primary)',
+                    'Vacunación': 'var(--success)',
+                    'Cirugía': 'var(--danger)',
+                    'Emergencia': 'var(--danger)',
+                    'Control': 'var(--info)'
+                };
+                const bg = tipoColor[c.tipo] || 'var(--primary)';
+                return `<div class="card ${c.urgente ? 'urgent' : ''}">
     <div class="card-title">${c.urgente ? '<span class="badge-urgent">🔴 Urgente</span>' : ''} ${c.mascota}</div>
     <div class="card-info">👤 ${c.dueno}</div>
-    <div class="card-info">📅 ${c.fecha} — 🕐 ${c.hora}</div>
-    <div class="card-info">🏷️ ${c.tipo}</div>
+    <div class="card-info">📅 <strong>${c.fecha}</strong> — 🕐 <strong>${c.hora}</strong></div>
+    <div class="card-info">🏷️ <span style="background:${bg};color:#fff;padding:2px 10px;border-radius:var(--radius-pill);font-size:.75rem;font-weight:600">${c.tipo}</span></div>
     ${c.notas ? `<div class="card-info" style="font-style:italic">"${c.notas}"</div>` : ''}
     <div class="card-actions">
       <button class="btn btn-outline btn-sm" onclick="editCita('${c.id}')" aria-label="Editar cita de ${c.mascota}">✏️ Editar</button>
       <button class="btn btn-danger btn-sm" onclick="askDelete('citas','${c.id}','${c.mascota}')" aria-label="Eliminar cita de ${c.mascota}">🗑️</button>
-    </div></div>`).join('');
+    </div></div>`;
+            }).join('');
         }
 
         /* ═══════════════════════════════════════
@@ -1167,17 +1443,33 @@
             const data = LS.get('servicios'), el = $('list-servicios');
             updateCounts();
             if (!data.length) { el.innerHTML = '<div class="empty-state"><span>✂️</span><p>No hay servicios registrados.</p></div>'; return; }
-            const estadoColor = { 'Pendiente': '#e17055', 'En proceso': '#fdcb6e', 'Completado': '#00b894' };
-            el.innerHTML = data.map(s => `<div class="card">
-    <div class="card-title">🎟️ ${s.nombre}</div>
+            const estadoColor = {
+                'Pendiente': 'var(--danger)',
+                'En proceso': 'var(--accent)',
+                'Completado': 'var(--success)'
+            };
+            const servColor = {
+                'Baño completo': 'var(--primary)',
+                'Corte de pelo': 'var(--secondary)',
+                'Spa relajante': 'var(--primary-light)',
+                'Limpieza dental': 'var(--info)',
+                'Corte de uñas': 'var(--accent)',
+                'Tratamiento antipulgas': 'var(--danger)'
+            };
+            el.innerHTML = data.map(s => {
+                const bg = servColor[s.nombre] || 'var(--primary)';
+                const estColor = estadoColor[s.estado] || '#dfe6e9';
+                return `<div class="card">
+    <div class="card-title"><span style="background:${bg};color:#fff;padding:2px 10px;border-radius:var(--radius-pill);font-size:.75rem;font-weight:600;margin-right:.4rem">${s.nombre}</span></div>
     <div class="card-info">🐾 ${s.mascota}</div>
-    <div class="card-info">📅 ${s.fecha} — 💲 $${s.precio.toFixed(2)}</div>
-    <div class="card-info"><span style="background:${estadoColor[s.estado] || '#dfe6e9'};padding:2px 10px;border-radius:var(--radius-pill);font-size:.78rem;font-weight:600">${s.estado}</span></div>
+    <div class="card-info">📅 <strong>${s.fecha}</strong> — 💲 <strong>$${s.precio.toFixed(2)}</strong></div>
+    <div class="card-info"><span style="background:${estColor};color:#fff;padding:2px 10px;border-radius:var(--radius-pill);font-size:.78rem;font-weight:600">${s.estado}</span></div>
     ${s.notas ? `<div class="card-info" style="font-style:italic">"${s.notas}"</div>` : ''}
     <div class="card-actions">
       <button class="btn btn-outline btn-sm" onclick="editServicio('${s.id}')" aria-label="Editar servicio ${s.nombre}">✏️ Editar</button>
       <button class="btn btn-danger btn-sm" onclick="askDelete('servicios','${s.id}','${s.nombre}')" aria-label="Eliminar servicio ${s.nombre}">🗑️</button>
-    </div></div>`).join('');
+    </div></div>`;
+            }).join('');
         }
 
         /* ═══════════════════════════════════════
@@ -1265,15 +1557,28 @@
             const data = LS.get('productos'), el = $('list-productos');
             updateCounts();
             if (!data.length) { el.innerHTML = '<div class="empty-state"><span>🛍️</span><p>No hay productos en la tienda.</p></div>'; return; }
-            el.innerHTML = data.map(p => `<div class="card">
+            const catColor = {
+                'Alimentos': 'var(--success)',
+                'Medicamentos': 'var(--danger)',
+                'Accesorios': 'var(--secondary)',
+                'Higiene': 'var(--primary)',
+                'Juguetes': 'var(--accent)'
+            };
+            el.innerHTML = data.map(p => {
+                const catBg = catColor[p.categoria] || 'var(--primary)';
+                const stockColor = p.stock === 0 ? 'var(--danger)' : p.stock < 5 ? 'var(--accent)' : 'var(--success)';
+                const stockLabel = p.stock === 0 ? 'Agotado' : p.stock < 5 ? `Bajo (${p.stock})` : p.stock;
+                return `<div class="card">
     <div class="card-title">🛍️ ${p.nombre}</div>
-    <div class="card-info">📂 ${p.categoria}</div>
-    <div class="card-info">💲 $${p.precio.toFixed(2)} — 📦 Stock: <strong style="color:${p.stock < 5 ? 'var(--danger)' : 'var(--primary)'}">${p.stock}</strong></div>
+    <div class="card-info">📂 <span style="background:${catBg};color:#fff;padding:2px 10px;border-radius:var(--radius-pill);font-size:.75rem;font-weight:600">${p.categoria}</span></div>
+    <div class="card-info">💲 <strong>$${p.precio.toFixed(2)}</strong></div>
+    <div class="card-info">📦 <span style="background:${stockColor};color:#fff;padding:2px 10px;border-radius:var(--radius-pill);font-size:.78rem;font-weight:600">${stockLabel}</span></div>
     ${p.desc ? `<div class="card-info" style="font-style:italic">"${p.desc}"</div>` : ''}
     <div class="card-actions">
       <button class="btn btn-outline btn-sm" onclick="editProducto('${p.id}')" aria-label="Editar producto ${p.nombre}">✏️ Editar</button>
       <button class="btn btn-danger btn-sm" onclick="askDelete('productos','${p.id}','${p.nombre}')" aria-label="Archivar producto ${p.nombre}">📦 Archivar</button>
-    </div></div>`).join('');
+    </div></div>`;
+            }).join('');
         }
 
         // ─── Renderizar productos archivados ───
